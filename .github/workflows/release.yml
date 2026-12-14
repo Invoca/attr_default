@@ -1,0 +1,12 @@
+---
+name: Release
+on:
+  push:
+    branches: [master]
+permissions: {}
+jobs:
+  release:
+    uses: Invoca/gem-release-workflows/.github/workflows/gem-release.yml@v1
+    permissions:
+      contents: write
+      id-token: write

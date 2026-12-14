@@ -107,3 +107,7 @@ Dynamic defaults work with +clone+, following the same timing given above.
 3. Commit your changes (`git commit -am 'Added some feature'`)
 4. Push to the branch (`git push origin my-new-feature`)
 5. Create new Pull Request
+
+== Releasing
+
+Bump the version in +lib/attr_default/version.rb+, add a CHANGELOG entry, and merge to +master+. CI publishes the gem to rubygems.org; there is no need to run +rake release+ from a laptop.
