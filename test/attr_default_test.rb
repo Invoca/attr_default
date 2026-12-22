@@ -208,4 +208,33 @@ class AttrDefaultTest < Minitest::Test
     user.password = "supersecret"
     assert_equal "supersecret", user.password
   end
+
+  def test_default_value_for_column_without_attr_default
+    domain = TestDomain.new
+    assert_nil domain.default_value_for(:type)
+    assert_nil domain.default_value_for("type")
+  end
+
+  def test_default_value_for_unknown_attribute_raises_argument_error
+    user = TestUser.new
+    error = assert_raises(ArgumentError) { user.default_value_for(:nonexistent_attribute) }
+    assert_match(/TestUser#nonexistent_attribute not found/, error.message)
+  end
+
+  def test_railtie_initializer_inserts_into_active_record
+    initializer = AttrDefault::Railtie.initializers.find { |init| init.name == 'attr_default.insert_into_active_record' }
+    refute_nil initializer
+    initializer.run
+    assert_includes ActiveRecord::Base.singleton_class.ancestors, AttrDefault::ClassMethods
+  end
+
+  def test_field_added_with_ruby_default
+    model_class = Class.new(ActiveRecord::Base) do
+      self.table_name = 'test_users'
+      field_added(:first_name, :string, [], { ruby_default: lambda { 'HoboDefault' } })
+    end
+
+    record = model_class.new
+    assert_equal 'HoboDefault', record.first_name
+  end
 end
