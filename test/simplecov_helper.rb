@@ -5,6 +5,7 @@ unless ENV["NO_COVERAGE"] == "true"
 
   SimpleCov.start do
     add_filter "/test/"
+    add_filter "/lib/attr_default/version.rb"
     track_files "lib/**/*.rb"
 
     if ENV["GITHUB_ACTIONS"]

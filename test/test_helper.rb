@@ -15,6 +15,7 @@ require 'rubygems'
 require 'active_support'
 require 'active_support/dependencies'
 require 'active_record'
+require 'rails/railtie'
 ActiveRecord::ActiveRecordError # work-around from https://rails.lighthouseapp.com/projects/8994/tickets/2577-when-using-activerecordassociations-outside-of-rails-a-nameerror-is-thrown
 require 'minitest'
 require 'minitest/autorun'
