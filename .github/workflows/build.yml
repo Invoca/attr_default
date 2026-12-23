@@ -1,9 +1,10 @@
 ---
 name: Pipeline
 on: [push]
+permissions:
+  contents: read
 jobs:
   tests:
     uses: Invoca/ruby-test-matrix-workflow/.github/workflows/ruby-test-matrix.yml@32984e861e0f3e3c4a717140c369ae8dea4bbe01 # main
-    secrets: inherit
     with:
       test-command: "bundle exec rake"
