@@ -15,6 +15,10 @@ updates:
     day: monday
     time: "08:00"
     timezone: PST8PDT
+  # Version updates only; cooldown does not apply to security updates.
+  cooldown:
+    default-days: 7
+    semver-major-days: 30
   open-pull-requests-limit: 10
   versioning-strategy: auto
   commit-message:
